@@ -12,10 +12,10 @@
  *    .isr_vector par ld/common-cortexm.ld), directement vers les noms CMSIS.
  * Une seule table pour les deux MCU (le lecteur CMake lie tous les fichiers « vecteurs » de la
  * famille, ENV-20 PA-27) : seule différence, l'IRQ 79 (CRYP), réservée sur le STM32F429.
- * Noms et numéros : startup/iar/startup_stm32f439xx.s (CMSIS device ST V2.3.0) ; RM0090.
+ * Noms et numéros : startup_stm32f439xx.s du CMSIS device ST V2.3.0 (retiré en ENV-46) ; RM0090.
  * Un nom faible défini ici n'entraîne pas l'extraction, depuis une archive, du membre qui le
- * définit en fort : ce membre doit être tiré par un autre symbole (ETH_IRQHandler :
- * dev_stm32f4xx_eth.c, tiré par dev_stm32f4xx_eth_map), ou le gestionnaire lié comme objet (BSP).
+ * définit en fort : ce membre doit être tiré par un autre symbole, ou le gestionnaire lié comme
+ * objet (BSP : ETH_IRQHandler dans nucleo_f439zi_board.c depuis ENV-35).
  */
 #include <stdint.h>
 
